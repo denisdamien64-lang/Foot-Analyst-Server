@@ -1,0 +1,3 @@
+const http = require("http"); const PORT = process.env.PORT || 10000; const server = http.createServer((req, res) => { res.setHeader("Content-Type","application/json");
+
+res.setHeader("Access-Control-Allow-Origin","*"); if (req.url === "/") { res.end(JSON.stringify({ app: "Foot Analyst", status: "online", message: "Serveur prêt" })); return; } if (req.url === "/api/health") { res.end(JSON.stringify({ status: "ok" })); return; } res.statusCode = 404; res.end(JSON.stringify({ error: "Not found" })); }); server.listen(PORT, "0.0.0.0", () => { console.log("Foot Analyst server started on port " + PORT); });
